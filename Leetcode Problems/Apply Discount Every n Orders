@@ -1,0 +1,45 @@
+/**
+ * LeetCode 1357. Apply Discount Every n Orders
+ * https://leetcode.com/problems/apply-discount-every-n-orders/
+ *
+ * Difficulty: Medium
+ *
+ * Approach: Map each product id to its price and count customers. getBill
+ * sums price * amount, and every nth customer applies (100 - discount) / 100
+ * and resets the counter.
+ *
+ * Time: constructor O(P); getBill O(k)
+ * Space: constructor O(P); getBill O(1) extra
+ *
+ * Daily challenge 2026-11-30.
+ */
+
+/**
+ * @param {number} n
+ * @param {number} discount
+ * @param {number[]} products
+ * @param {number[]} prices
+ */
+var Cashier = function(n, discount, products, prices) {
+    this.n = n;
+    this.d = discount;
+    this.c = 0;
+    this.p = new Map();
+    for (let i = 0; i < products.length; i++) this.p.set(products[i], prices[i]);
+};
+
+/**
+ * @param {number[]} product
+ * @param {number[]} amount
+ * @return {number}
+ */
+Cashier.prototype.getBill = function(product, amount) {
+    this.c++;
+    let s = 0;
+    for (let i = 0; i < product.length; i++) s += this.p.get(product[i]) * amount[i];
+    if (this.c % this.n === 0) {
+        this.c = 0;
+        s = s * (100 - this.d) / 100;
+    }
+    return s;
+};
