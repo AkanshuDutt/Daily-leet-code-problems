@@ -1,0 +1,47 @@
+/**
+ * LeetCode 2076. Process Restricted Friend Requests
+ * https://leetcode.com/problems/process-restricted-friend-requests/
+ *
+ * Difficulty: Hard
+ *
+ * Approach: Union-find with path compression. For each request, if roots
+ * differ, check every restriction to see if it would link the two groups;
+ * if none, union.
+ *
+ * Time: O(R*Q*α(n))
+ * Space: O(n)
+ *
+ * Daily challenge 2026-11-29.
+ *
+ * @param {number} n
+ * @param {number[][]} restrictions
+ * @param {number[][]} requests
+ * @return {boolean[]}
+ */
+var friendRequests = function(n, restrictions, requests) {
+  const p = Array.from({length: n}, (_, i) => i);
+  const f = x => {
+    while (p[x] !== x) {
+      p[x] = p[p[x]];
+      x = p[x];
+    }
+    return x;
+  };
+  const res = [];
+  for (const [u, v] of requests) {
+    const a = f(u), b = f(v);
+    let ok = true;
+    if (a !== b) {
+      for (const [x, y] of restrictions) {
+        const rx = f(x), ry = f(y);
+        if ((rx === a && ry === b) || (rx === b && ry === a)) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) p[a] = b;
+    }
+    res.push(ok);
+  }
+  return res;
+};
