@@ -1,16 +1,13 @@
-
 class DSU {
     constructor(n) {
         this.parent = Array.from({length: n}, (_, i) => i);
         this.rank = Array(n).fill(0);
     }
-
     find(x) {
         const parent = this.parent;
         while (parent[x] !== x) x = parent[x] = parent[parent[x]];
         return x;
     }
-
     union(x, y) {
         [x, y] = [this.find(x), this.find(y)];
         if (x === y) return;
@@ -19,7 +16,6 @@ class DSU {
         if (this.rank[x] === this.rank[y]) this.rank[x]++;
     }
 }
-
 var smallestStringWithSwaps = function(s, pairs) {
     const dsu = new DSU(s.length);
     for (const [x, y] of pairs) dsu.union(x, y);
