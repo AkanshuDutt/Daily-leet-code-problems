@@ -1,17 +1,14 @@
-
 var sortItems = function(n, m, group, beforeItems) {
     const topoSort = (graph, inDegree) => {
         const count = graph.length;
         const queue = [];
         const order = [];
         let head = 0;
-
-        for (let i = 0; i < count; i++) {
+         for (let i = 0; i < count; i++) {
             if (inDegree[i] === 0) {
                 queue.push(i);
             }
         }
-
         while (head < queue.length) {
             const curr = queue[head++];
             order.push(curr);
@@ -21,7 +18,6 @@ var sortItems = function(n, m, group, beforeItems) {
                 }
             }
         }
-
         return order.length === count ? order : [];
     };
 
