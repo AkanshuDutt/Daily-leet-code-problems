@@ -1,1 +1,2 @@
 
+var firstMatchingIndex = s => [...s.slice(0, s.length / 2 + 1)].findIndex((c, i) => c === s.at(~i));
