@@ -1,4 +1,3 @@
-
 var minimumBuckets = function(hamsters) {
     if (`H${hamsters}H`.includes('HHH'))
         return -1;
