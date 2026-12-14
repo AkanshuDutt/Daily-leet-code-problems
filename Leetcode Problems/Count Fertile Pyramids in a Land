@@ -1,4 +1,3 @@
-
 var countPyramids = function(grid) {
     const count = (G) => {
         let ans = 0, prv = new Array(G[0].length).fill(0);
@@ -15,6 +14,5 @@ var countPyramids = function(grid) {
         }
         return ans;
     };
-
     return count(grid) + count([...grid].reverse());
 };
