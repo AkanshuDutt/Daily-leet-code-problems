@@ -15,7 +15,7 @@ var longestArithmetic = function(nums) {
         }
     }
 
-    let ans = left.reduce((a, b) => Math.max(a, b)) + 1;  // a run and one free difference
+    let ans = left.reduce((a, b) => Math.max(a, b)) + 1;  
     for (let j = 1; j < m - 2; j++) {
         const s = d[j] + d[j + 1];  // j replaced: both difs become s / 2
         const l = 2 * d[j - 1] === s ? left[j - 1] : 0;
