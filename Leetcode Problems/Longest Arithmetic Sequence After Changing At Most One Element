@@ -1,8 +1,6 @@
-
 var longestArithmetic = function(nums) {
     const d = [NaN, ...nums.slice(1).map((x, i) => x - nums[i]), NaN];  
     const m = d.length;
-
     const left = new Array(m).fill(1), right = new Array(m).fill(1);
     for (let j = 1; j < m; j++) {
         if (d[j] === d[j - 1]) {
@@ -14,14 +12,12 @@ var longestArithmetic = function(nums) {
             right[j] = right[j + 1] + 1;
         }
     }
-
     let ans = left.reduce((a, b) => Math.max(a, b)) + 1;  
     for (let j = 1; j < m - 2; j++) {
-        const s = d[j] + d[j + 1];  // j replaced: both difs become s / 2
+        const s = d[j] + d[j + 1];  
         const l = 2 * d[j - 1] === s ? left[j - 1] : 0;
         const r = 2 * d[j + 2] === s ? right[j + 2] : 0;
         ans = Math.max(ans, l + 2 + r);
     }
-
     return Math.min(ans, nums.length - 1) + 1;
 };
