@@ -1,6 +1,6 @@
 
 var longestArithmetic = function(nums) {
-    const d = [NaN, ...nums.slice(1).map((x, i) => x - nums[i]), NaN];  // sentinels
+    const d = [NaN, ...nums.slice(1).map((x, i) => x - nums[i]), NaN];  
     const m = d.length;
 
     const left = new Array(m).fill(1), right = new Array(m).fill(1);
