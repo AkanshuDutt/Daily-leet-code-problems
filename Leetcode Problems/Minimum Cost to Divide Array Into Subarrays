@@ -19,6 +19,5 @@ var minimumCost = function(nums, cost, k) {
             dp[r] = Math.min(dp[r], candidate);
         }
     }
-
     return dp[n];
 };
