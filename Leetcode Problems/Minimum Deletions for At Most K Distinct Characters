@@ -1,4 +1,3 @@
-
 var minDeletion = function(s, k) {
     const freq = new Array(26).fill(0);
     for (const c of s) freq[c.charCodeAt(0) - 97]++;
