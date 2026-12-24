@@ -1,9 +1,3 @@
 var bulbSwitch = function(n) {
-    const bulbs = new Uint8Array(n + 1);
-    for (let r = 1; r <= n; r++) {
-        for (let i = r; i <= n; i += r) {
-            bulbs[i] ^= 1;
-        }
-    }
-    return bulbs.reduce((count, bulb) => count + bulb, 0);
+    return Math.floor(n**0.5);
 };
