@@ -1,4 +1,3 @@
-
 var trafficSignal = function(timer) {
     if (timer === 0) {
         return "Green";
