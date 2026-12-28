@@ -1,8 +1,3 @@
-
-/**
- * @param {number[]} lights
- * @return {number}
- */
 var minLights = function(lights) {
     const n = lights.length;
     const diff = new Array(n + 1).fill(0);
