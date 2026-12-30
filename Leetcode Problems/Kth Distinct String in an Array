@@ -1,9 +1,3 @@
-
-/**
- * @param {string[]} arr
- * @param {number} k
- * @return {string}
- */
 var kthDistinct = function(arr, k) {
     const freq = {};
     for (const s of arr) {
