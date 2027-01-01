@@ -1,4 +1,3 @@
-
 const solution = isBadVersion => n => {
     let res = 0;
     for (let i = 30; i >= 0; i--) {
